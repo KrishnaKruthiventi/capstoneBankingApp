@@ -109,7 +109,7 @@ public class App {
 			} catch (DateTimeParseException e) {
 				System.err.println("Invalid format. Please use yyyy-MM-dd HH:mm");
 			}
-			System.out.println("Do you want all transactions in your time frame or specific(ALL/SPECIFIC): ");
+			System.out.print("Do you want all transactions in your time frame or specific(ALL/SPECIFIC): ");
 			String type = scanner.nextLine().toUpperCase();
 			if (type.toUpperCase().equals("ALL")) {
 				List<Transaction> transactions = bankStatementService.getTransactions(transactionRepository,
@@ -120,7 +120,7 @@ public class App {
 							+ transaction.getType());
 				}
 			} else if(type.toUpperCase().equals("SPECIFIC")){
-				System.out.println("Which transaction statement you want(DEPOSIT/WITHDRAWAL/TRANSFER: ");
+				System.out.print("Which transaction statement you want(DEPOSIT/WITHDRAWAL/TRANSFER: ");
 				String specificType = scanner.nextLine().toUpperCase();
 				TransactionType transactionType = TransactionType.valueOf(specificType);
 				List<Transaction> transactions = bankStatementService.getTransactionsByType(transactionRepository, accountRepository,
@@ -157,7 +157,7 @@ public class App {
 			String fromAcc = scanner.nextLine();
 			System.out.print("Enter To Account Number: ");
 			String toAcc = scanner.nextLine();
-			System.out.println("Enter Transfer Amount: ");
+			System.out.print("Enter Transfer Amount: ");
 			BigDecimal amount = new BigDecimal(scanner.nextLine());
 			System.out.print("Enter your transfer date in yyyy-mm-dd hh:mm: ");
 			String customerTransferDate = scanner.nextLine();
