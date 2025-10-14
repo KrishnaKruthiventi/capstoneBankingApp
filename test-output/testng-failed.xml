@@ -3,12 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="repository.AccountRepositoryTest">
+      <class name="service.BankStatementServiceTest">
         <methods>
-          <include name="testFindAccountByCustomerId"/>
           <include name="setUp"/>
+          <include name="testGetTransactionsAccountNotFound"/>
         </methods>
-      </class> <!-- repository.AccountRepositoryTest -->
+      </class> <!-- service.BankStatementServiceTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
